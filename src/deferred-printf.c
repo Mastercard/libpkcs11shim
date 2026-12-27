@@ -265,7 +265,7 @@ void deferred_revive_thread(void)
 	/* first cleanup deferred_log_queue. We can as no other thread is accessing this */
 	thread_queue_cleanup(&deferred_log_queue, 1, true);
 
-	/* second: any key-speficic data is rendered invalid - since calling thread is different */
+	/* second: any key-specific data is rendered invalid - since calling thread is different */
 	/* we have ensured in the calling process that the queue was emptied                     */
 	pthread_key_create(&deferred_log_key, deferred_destructor);
 
