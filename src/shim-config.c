@@ -369,7 +369,7 @@ void shim_config_logfile_prolog(bool firsttime)
     fprintf(shim_config_output(), "PKCS11SHIM_LIBRARY=%s\n", config.targetlib);
 
     switch(shim_config_consistency_level()) {
-    case per_callblock:		/* consistency per call accross threads, no deferred output */
+    case per_callblock:		/* consistency per call across threads, no deferred output */
 	fprintf(shim_config_output(), "PKCS11SHIM_CONSISTENCY=1\n");
 	fprintf(shim_config_output(), "*** WARNING: logging is synchronized with API call, it may affect performance         ***\n");
 	break;

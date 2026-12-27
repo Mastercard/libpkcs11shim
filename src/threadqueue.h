@@ -53,8 +53,8 @@ extern "C" {
  *
  * @ingroup ThreadQueue
  *
- * This is used for passing to #thread_queue_get for retreive messages.
- * the date is stored in the data member, the message type in the  #msgtype.
+ * This is used for passing to #thread_queue_get for retrieving messages.
+ * the data is stored in the data member, the message type in the  #msgtype.
  *
  * Typical:
  * @code
@@ -81,7 +81,7 @@ struct threadmsg{
 	 */
 	long msgtype;
 	/**
-	* Holds the current queue lenght. Might not be meaningful if there's several readers
+	* Holds the current queue length. Might not be meaningful if there are several readers
 	*/
 	long qlength;
 
@@ -93,7 +93,7 @@ struct threadmsg{
  *
  * @ingroup ThreadQueue
  *
- * You should threat this struct as opaque, never ever set/get any
+ * You should treat this struct as opaque, never ever set/get any
  * of the variables. You have been warned.
  */
 struct threadqueue {
@@ -143,15 +143,15 @@ int thread_queue_init(struct threadqueue *queue);
  * @ingroup ThreadQueue
  *
  * thread_queue_add adds a "message" to the specified queue, a message
- * is just a pointer to a anything of the users choice. Nothing is copied
- * so the user must keep track on (de)allocation of the data.
+ * is just a pointer to anything of the user's choice. Nothing is copied
+ * so the user must keep track of (de)allocation of the data.
  * A message type is also specified, it is not used for anything else than
- * given back when a message is retreived from the queue.
+ * given back when a message is retrieved from the queue.
  *
  * @param queue Pointer to the queue on where the message should be added.
  * @param data the "message".
  * @param msgtype a long specifying the message type, choice of the user.
- * @return 0 on succes ENOMEM if out of memory EINVAL if queue is NULL
+ * @return 0 on success ENOMEM if out of memory EINVAL if queue is NULL
  */
 int thread_queue_add(struct threadqueue *queue, void *data, long msgtype);
 
@@ -161,9 +161,9 @@ int thread_queue_add(struct threadqueue *queue, void *data, long msgtype);
  * @ingroup ThreadQueue
  *
  * thread_queue_get gets a message from the specified queue, it will block
- * the caling thread untill a message arrives, or the (optional) timeout occurs.
+ * the calling thread until a message arrives, or the (optional) timeout occurs.
  * If timeout is NULL, there will be no timeout, and thread_queue_get will wait
- * untill a message arrives.
+ * until a message arrives.
  *
  * struct timespec is defined as:
  * @code
@@ -175,7 +175,7 @@ int thread_queue_add(struct threadqueue *queue, void *data, long msgtype);
  *
  * @param queue Pointer to the queue to wait on for a message.
  * @param timeout timeout on how long to wait on a message
- * @param msg pointer that is filled in with mesagetype and data
+ * @param msg pointer that is filled in with message type and data
  *
  * @return 0 on success EINVAL if queue is NULL ETIMEDOUT if timeout occurs
  */
@@ -203,7 +203,7 @@ long thread_queue_length( struct threadqueue *queue );
  * freedata is != 0 free(3) will be called on all pending messages in the queue
  * You cannot call this if there are someone currently adding or getting messages
  * from the queue.
- * After a queue have been cleaned, it cannot be used again untill #thread_queue_init
+ * After a queue have been cleaned, it cannot be used again until #thread_queue_init
  * has been called on the queue.
  *
  * @param queue Pointer to the queue that should be cleaned

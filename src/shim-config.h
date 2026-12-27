@@ -42,7 +42,7 @@
  *                        Log entries are pushed to a queue. There is a queue worker that takes care
  *                        of emptying the queue, in a separate thread.
  *                        This mode provides good performance, and guarantees that no overlap may occur
- *                        accross threads. However it is memory-hungry, and log output is deferred,
+ *                        across threads. However it is memory-hungry, and log output is deferred,
  *                        which means you can't rely on the log entry to be printed in sync with other
  *                        output.
  *                        Use this mode for logging on multithreaded execution, where impact
